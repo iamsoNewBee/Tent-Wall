@@ -1,0 +1,20 @@
+itemGroup.paneWall=Tent & Wall
+
+tile.pane.name=Iron Sheet Wall
+tile.paneGreen.name=Green Iron Sheet Wall
+tile.paneBlue.name=Blue Iron Sheet Wall
+tile.paneWooden.name=Oak Wood Wall
+tile.paneWD1.name=Jungle Wood Wall
+tile.paneWD2.name=Acacia Wood Wall
+tile.paneWD3.name=Dark Oak Wood Wall
+tile.paneWD4.name=Birch Wood Wall
+tile.paneWD5.name=Spruce Wood Wall
+tile.paneWO.name=White Tent Wall
+tile.paneWO1.name=Brown Tent Wall
+tile.paneWO2.name=Green Tent Wall
+
+tile.tentdoor1.name=White Tent Door
+tile.tentdoor2.name=Brown Tent Door
+tile.tentdoor3.name=Green Tent Door
+
+message.tentandwall.noroom=No room to place the tent!
