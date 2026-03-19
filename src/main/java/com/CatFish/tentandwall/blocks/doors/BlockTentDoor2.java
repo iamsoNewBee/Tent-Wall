@@ -3,6 +3,7 @@ package com.CatFish.tentandwall.blocks.doors;
 import net.minecraft.item.Item;
 
 public class BlockTentDoor2 extends BlockTentDoorBase {
+
     public static final BlockTentDoor2 INSTANCE = new BlockTentDoor2();
 
     public BlockTentDoor2() {

@@ -2,7 +2,6 @@ package com.CatFish.tentandwall.blocks.tents;
 
 import java.util.ArrayList;
 
-import com.CatFish.tentandwall.network.OpenTentParticleMessage;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFlower;
 import net.minecraft.block.BlockSnow;
@@ -11,13 +10,14 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.World;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.world.World;
 
 import com.CatFish.tentandwall.TentAndWallMod;
 import com.CatFish.tentandwall.items.ItemTentGenerator;
 import com.CatFish.tentandwall.items.ItemTentGenerator1;
 import com.CatFish.tentandwall.items.ItemTentGenerator2;
+import com.CatFish.tentandwall.network.OpenTentParticleMessage;
 import com.CatFish.tentandwall.tileentities.TileEntityTentPack;
 import com.CatFish.tentandwall.tileentities.TileEntityTentPartBase;
 
@@ -28,11 +28,10 @@ public class BlockTentPackGeneric extends BlockTentPackBase {
     private final float[] translation;
 
     // 四个帐篷部件的本地偏移（相对于帐篷包中心，未旋转）
-    private static final int[][] PART_OFFSETS = {
-        { -5, 0,  2 }, // 左前
+    private static final int[][] PART_OFFSETS = { { -5, 0, 2 }, // 左前
         { -5, 0, -3 }, // 左后
-        {  0, 0,  2 }, // 右前
-        {  0, 0, -3 }  // 右后
+        { 0, 0, 2 }, // 右前
+        { 0, 0, -3 } // 右后
     };
 
     // 所有结构方块的本地偏移及类型（type 0=BlockModelBlock, 1=BlockModelPane）
@@ -65,7 +64,7 @@ public class BlockTentPackGeneric extends BlockTentPackBase {
 
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
-                                    float hitY, float hitZ) {
+        float hitY, float hitZ) {
         if (world.isRemote) {
             // 客户端直接返回 true 以触发服务端调用
             return true;
@@ -108,17 +107,11 @@ public class BlockTentPackGeneric extends BlockTentPackBase {
     private void placeTentParts(World world, int x, int y, int z, int meta, int texIndex) {
         // 每个部件的基准旋转角度（对应默认朝南时的本地旋转）
         int[] baseRotations = { 270, 270, 270, 270 }; // 等价于 -90°
-        Block[] partBlocks = {
-            BlockTentPart4.INSTANCE, BlockTentPart3.INSTANCE,
-            BlockTentPart1.INSTANCE, BlockTentPart2.INSTANCE
-        };
+        Block[] partBlocks = { BlockTentPart4.INSTANCE, BlockTentPart3.INSTANCE, BlockTentPart1.INSTANCE,
+            BlockTentPart2.INSTANCE };
         // 每个部件在默认朝南时的本地平移（相对于部件中心）
-        float[][] baseTranslations = {
-            {  1.0f, 0.5f, -1.0f },
-            {  1.0f, 0.5f,  1.0f },
-            { -1.0f, 0.5f, -1.0f },
-            { -1.0f, 0.5f,  1.0f }
-        };
+        float[][] baseTranslations = { { 1.0f, 0.5f, -1.0f }, { 1.0f, 0.5f, 1.0f }, { -1.0f, 0.5f, -1.0f },
+            { -1.0f, 0.5f, 1.0f } };
 
         int directionAngle = getDirectionAngle(meta); // 根据朝向获取旋转角度
 
@@ -193,25 +186,21 @@ public class BlockTentPackGeneric extends BlockTentPackBase {
      */
     private static int[][] generateAllOffsets() {
         // 固定偏移（无法用循环表示的）
-        int[][] fixed = {
-            { 0, 0, -3, 1 }, { 0, 0,  2, 1 }, { 0, 0,  1, 1 }, { 0, 0, -1, 1 }, { 0, 0, -2, 1 },
-            { 0, 1,  0, 1 }, { 0, 1, -3, 1 }, { 0, 1, -2, 1 }, { 0, 1,  1, 1 }, { 0, 1,  2, 1 },
-            { 0, 1, -1, 1 },
-            { 0, 2,  1, 0 }, { 0, 2, -1, 0 }, { 0, 2, -2, 0 }, { 0, 2,  0, 0 },
-            { -5, 0,  1, 1 }, { -5, 0, -1, 1 }, { -5, 0, -2, 1 },
-            { -5, 1,  1, 1 }, { -5, 1,  2, 1 }, { -5, 1, -1, 1 }, { -5, 1, -2, 1 }
-        };
+        int[][] fixed = { { 0, 0, -3, 1 }, { 0, 0, 2, 1 }, { 0, 0, 1, 1 }, { 0, 0, -1, 1 }, { 0, 0, -2, 1 },
+            { 0, 1, 0, 1 }, { 0, 1, -3, 1 }, { 0, 1, -2, 1 }, { 0, 1, 1, 1 }, { 0, 1, 2, 1 }, { 0, 1, -1, 1 },
+            { 0, 2, 1, 0 }, { 0, 2, -1, 0 }, { 0, 2, -2, 0 }, { 0, 2, 0, 0 }, { -5, 0, 1, 1 }, { -5, 0, -1, 1 },
+            { -5, 0, -2, 1 }, { -5, 1, 1, 1 }, { -5, 1, 2, 1 }, { -5, 1, -1, 1 }, { -5, 1, -2, 1 } };
 
         // 循环生成 i=1..5 的偏移
         int[][] loop = new int[8 * 5][];
         int idx = 0;
         for (int i = 1; i <= 5; i++) {
             loop[idx++] = new int[] { -i, 0, -3, 1 };
-            loop[idx++] = new int[] { -i, 0,  2, 1 };
-            loop[idx++] = new int[] { -i, 2,  0, 0 };
+            loop[idx++] = new int[] { -i, 0, 2, 1 };
+            loop[idx++] = new int[] { -i, 2, 0, 0 };
             loop[idx++] = new int[] { -i, 1, -3, 1 };
-            loop[idx++] = new int[] { -i, 1,  2, 1 };
-            loop[idx++] = new int[] { -i, 2,  1, 0 };
+            loop[idx++] = new int[] { -i, 1, 2, 1 };
+            loop[idx++] = new int[] { -i, 2, 1, 0 };
             loop[idx++] = new int[] { -i, 2, -1, 0 };
             loop[idx++] = new int[] { -i, 2, -2, 0 };
         }
@@ -244,11 +233,16 @@ public class BlockTentPackGeneric extends BlockTentPackBase {
      */
     private float[] applyRotation(float dx, float dy, float dz, int meta) {
         switch (meta) {
-            case 0: return new float[] { -dz, dy,  dx }; // 南 → 西
-            case 1: return new float[] { -dx, dy, -dz }; // 西 → 北
-            case 2: return new float[] {  dz, dy, -dx }; // 北 → 东
-            case 3: return new float[] {  dx, dy,  dz }; // 东 → 南
-            default: return new float[] {  dx, dy,  dz };
+            case 0:
+                return new float[] { -dz, dy, dx }; // 南 → 西
+            case 1:
+                return new float[] { -dx, dy, -dz }; // 西 → 北
+            case 2:
+                return new float[] { dz, dy, -dx }; // 北 → 东
+            case 3:
+                return new float[] { dx, dy, dz }; // 东 → 南
+            default:
+                return new float[] { dx, dy, dz };
         }
     }
 
@@ -257,11 +251,16 @@ public class BlockTentPackGeneric extends BlockTentPackBase {
      */
     private int getDirectionAngle(int meta) {
         switch (meta) {
-            case 0: return 0;   // 南
-            case 1: return 90;  // 西
-            case 2: return 180; // 北
-            case 3: return 270; // 东
-            default: return 0;
+            case 0:
+                return 0; // 南
+            case 1:
+                return 90; // 西
+            case 2:
+                return 180; // 北
+            case 3:
+                return 270; // 东
+            default:
+                return 0;
         }
     }
 

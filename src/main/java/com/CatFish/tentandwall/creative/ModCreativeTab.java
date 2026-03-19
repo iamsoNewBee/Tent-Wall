@@ -1,8 +1,9 @@
 package com.CatFish.tentandwall.creative;
 
-import com.CatFish.tentandwall.items.ItemTentGenerator;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
+
+import com.CatFish.tentandwall.items.ItemTentGenerator;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

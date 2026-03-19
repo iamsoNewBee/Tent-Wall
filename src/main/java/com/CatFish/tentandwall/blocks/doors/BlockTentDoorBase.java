@@ -1,8 +1,7 @@
 package com.CatFish.tentandwall.blocks.doors;
 
-import com.CatFish.tentandwall.TentAndWallMod;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.Random;
+
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -10,9 +9,13 @@ import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 
-import java.util.Random;
+import com.CatFish.tentandwall.TentAndWallMod;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 public abstract class BlockTentDoorBase extends BlockDoor {
+
     @SideOnly(Side.CLIENT)
     private IIcon doorIconBottom;
     @SideOnly(Side.CLIENT)
@@ -48,7 +51,6 @@ public abstract class BlockTentDoorBase extends BlockDoor {
         }
         return icon;
     }
-
 
     @Override
     public Item getItemDropped(int meta, Random rand, int fortune) {

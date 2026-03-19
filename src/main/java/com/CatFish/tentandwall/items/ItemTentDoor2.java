@@ -1,14 +1,16 @@
 package com.CatFish.tentandwall.items;
 
-import com.CatFish.tentandwall.blocks.doors.BlockTentDoor2;
-import com.CatFish.tentandwall.creative.ModCreativeTab;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.CatFish.tentandwall.blocks.doors.BlockTentDoor2;
+import com.CatFish.tentandwall.creative.ModCreativeTab;
+
 public class ItemTentDoor2 extends Item {
+
     public static final ItemTentDoor2 INSTANCE = new ItemTentDoor2();
 
     private ItemTentDoor2() {
@@ -19,7 +21,8 @@ public class ItemTentDoor2 extends Item {
     }
 
     @Override
-    public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
+    public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
+        float hitX, float hitY, float hitZ) {
         if (world.isRemote) return true;
 
         int placeX = x;
@@ -34,7 +37,7 @@ public class ItemTentDoor2 extends Item {
         // 获取玩家朝向（0-3: 南、西、北、东）
         int playerDir = MathHelper.floor_double((player.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
         // 映射表：根据原版门的方向（0=西，1=北，2=东，3=南）调整
-        int[] rotMap = {3, 2, 1, 0}; // 可根据测试调整
+        int[] rotMap = { 3, 2, 1, 0 }; // 可根据测试调整
         int metadata = rotMap[playerDir];
 
         // 放置下部分

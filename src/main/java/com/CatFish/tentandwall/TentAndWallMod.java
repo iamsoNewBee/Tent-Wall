@@ -1,8 +1,8 @@
 package com.CatFish.tentandwall;
 
-import com.CatFish.tentandwall.items.*;
-import com.CatFish.tentandwall.network.OpenTentParticleMessage;
-import com.CatFish.tentandwall.network.ParticleMessage;
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
@@ -16,6 +16,9 @@ import com.CatFish.tentandwall.blocks.doors.BlockTentDoor2;
 import com.CatFish.tentandwall.blocks.doors.BlockTentDoor3;
 import com.CatFish.tentandwall.blocks.tents.*;
 import com.CatFish.tentandwall.blocks.walls.*;
+import com.CatFish.tentandwall.items.*;
+import com.CatFish.tentandwall.network.OpenTentParticleMessage;
+import com.CatFish.tentandwall.network.ParticleMessage;
 import com.CatFish.tentandwall.tileentities.TileEntityTentPack;
 import com.CatFish.tentandwall.tileentities.TileEntityTentPart;
 
@@ -26,9 +29,6 @@ import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Mod(modid = TentAndWallMod.MODID, version = Tags.VERSION, name = "Tent&Wall")
 public class TentAndWallMod {
@@ -85,7 +85,11 @@ public class TentAndWallMod {
         // 初始化网络
         network = NetworkRegistry.INSTANCE.newSimpleChannel(MODID);
         network.registerMessage(ParticleMessage.Handler.class, ParticleMessage.class, PARTICLE_MESSAGE_ID, Side.CLIENT);
-        network.registerMessage(OpenTentParticleMessage.Handler.class, OpenTentParticleMessage.class, OPEN_TENT_PARTICLE_ID, Side.CLIENT);
+        network.registerMessage(
+            OpenTentParticleMessage.Handler.class,
+            OpenTentParticleMessage.class,
+            OPEN_TENT_PARTICLE_ID,
+            Side.CLIENT);
         // 注册墙体
         for (int i = 0; i < WALLS.length; i++) {
             registerBlock(WALLS[i], WALL_NAMES[i]);
@@ -181,9 +185,9 @@ public class TentAndWallMod {
             if (pos[0] == x && pos[1] == y && pos[2] == z) return;
         }
 
-        list.add(new int[]{x, y, z});
+        list.add(new int[] { x, y, z });
 
-        int[][] dirs = { {1,0,0}, {-1,0,0}, {0,1,0}, {0,-1,0}, {0,0,1}, {0,0,-1} };
+        int[][] dirs = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
         for (int[] dir : dirs) {
             int nx = x + dir[0];
             int ny = y + dir[1];

@@ -44,13 +44,10 @@ public class RendererTentPart extends TileEntitySpecialRenderer {
 
         TileEntityTentPartBase part = (TileEntityTentPartBase) tile;
 
-        // 获取亮度并设置光照
-        int brightness = tile.getBlockType()
-            .getMixedBrightnessForBlock(tile.getWorldObj(), tile.xCoord, tile.yCoord, tile.zCoord);
-        int l = brightness >> 0x10 & 0xFFFF;
-        int i1 = brightness & 0xFFFF;
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, (float) l, (float) i1);
+        int lightValue = tile.getWorldObj().getLightBrightnessForSkyBlocks(tile.xCoord, tile.yCoord, tile.zCoord, 0);
+        int blockLight = lightValue % 65536;
+        int skyLight = lightValue / 65536;
+        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, (float)blockLight, (float)skyLight);
 
         String modelPath = getModelPath(
             tile.getBlockType()

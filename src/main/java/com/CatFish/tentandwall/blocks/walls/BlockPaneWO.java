@@ -1,10 +1,12 @@
 package com.CatFish.tentandwall.blocks.walls;
 
-import com.CatFish.tentandwall.TentAndWallMod;
-import com.CatFish.tentandwall.blocks.base.BlockPaneWallBase;
 import net.minecraft.block.material.Material;
 
+import com.CatFish.tentandwall.TentAndWallMod;
+import com.CatFish.tentandwall.blocks.base.BlockPaneWallBase;
+
 public class BlockPaneWO extends BlockPaneWallBase {
+
     public BlockPaneWO() {
         super(Material.wood, TentAndWallMod.MODID + ":tentdoor1buttom");
         setHardness(0.8f);
